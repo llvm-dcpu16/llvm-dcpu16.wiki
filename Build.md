@@ -10,7 +10,7 @@ Note, that when your python executable points to python3 (you can check that by 
 Next, get the sources and build it:
 
 ```
-git clone git://github.com/krasin/llvm-dcpu16.git # Checkout LLVM
+git clone git://github.com/llvm-dcpu16/llvm-dcpu16.git # Checkout LLVM
 cd llvm-dcpu16/tools
 git clone git://github.com/llvm-dcpu16/clang.git # Checkout Clang
 mkdir ../cbuild
