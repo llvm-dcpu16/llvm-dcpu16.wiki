@@ -32,4 +32,57 @@ cmake ..
 make -j4
 make check -j4
 make clang-test -j4
+
+# Delete the checkout, because it points to llvm-dcpu16/llvm-dcpu16, not the developer fork
+cd ../..
+rm -rf llvm-dcpu16
 ```
+
+### Updating ```dcpu16``` branches
+
+This stage should be done from the developer fork and the merge results should be sent us a pull request, because it's likely to have some non-trivial changes to merge the code, so this should be code-reviewed.
+
+You can use the existing checkout, but the instructions below do not assume that. Also, I use ```developer``` as a substitute of your login.
+
+```
+# Checkout and update LLVM in your fork
+git clone git@github.com:developer/llvm-dcpu16.git
+cd llvm-dcpu16
+git remote add upstream git@github.com:llvm-dcpu16/llvm-dcpu16.git
+git checkout master
+git pull upstream master
+git push origin master
+git checkout dcpu16
+git pull upstream dcpu16
+git push origin dcpu16
+git merge master
+
+# Optional stage of resolving merge conflicts
+...
+
+# Checkout and update Clang
+cd tools
+git clone git@github.com:developer/clang.git # Replace developer to your login
+git remote add upstream git@github.com:llvm-dcpu16/clang.git
+git checkout master
+git pull upstream master
+git push origin master
+git checkout dcpu16
+git pull upstream dcpu16
+git push origin dcpu16
+git merge master
+
+# Optional stage of resolving merge conflicts
+...
+
+# Testing that everything is fine
+cd ../..
+mkdir cbuild
+cd cbuild
+cmake ..
+make -j4
+make check -j4
+make clang-test -j4
+```
+
+If everything looks fine, please make pull requests for llvm-dcpu16 and clang and fine someone to review the merge.
