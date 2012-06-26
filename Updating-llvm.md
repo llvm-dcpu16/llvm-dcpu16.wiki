@@ -2,7 +2,7 @@ From time to time, we need to update LLVM and Clang versions to the tip of the t
 
 On the high level, the process consist of two stages. First, we need to update ```master``` branches in llvm-dcpu16 and clang repositories. After that, we need to merge ```dcpu16``` branch with ```master``` in both repositories.
 
-    *** Updating ```master``` branches
+### Updating ```master``` branches
 
 This requires to create a new checkout to avoid any hiccups. ```master``` branches do not have any local modifications and are always pushed (no pull requested).
 
