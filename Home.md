@@ -6,3 +6,4 @@
 ## Development
  * [[Known issues|issues]]
  * [[Development guide]]
+ * [[Updating LLVM]]
