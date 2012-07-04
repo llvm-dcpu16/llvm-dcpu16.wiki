@@ -7,3 +7,4 @@
  * [[Known issues|issues]]
  * [[Development guide]]
  * [[Updating LLVM]]
+ * [[LLVM with Ninja build]]
