@@ -1,0 +1,33 @@
+LLVM uses CMake as the primary build system that is translated to Makefiles and make does the build. A contemporary and faster (especially for rebuilds) alternative is [Ninja build](http://martine.github.com/ninja/). Here is how to build LLVM with Ninja.
+
+First, you will need to install ninja, which is a part of Google depot_tools used in Chrome. Please, follow [these instructions](http://dev.chromium.org/developers/how-tos/install-depot-tools). Don't forget to add depot_tools into your $PATH env variable.
+
+Second, let's assume that you have already checked out LLVM and maybe Clang and the current directory is top-level for the checkout.
+
+```
+# Configure
+mkdir cbuild
+cd cbuild
+cmake -G Ninja ..
+
+# Build
+ninja 
+
+# Run LLVM tests
+ninja check
+
+# Run Clang tests
+ninja clang-test
+```
+
+That's it!
+
+Benchmarks (on my machine):
+
+```
+Clean build:
+make -j10: 329 sec
+ninja: 335 sec
+
+Dirty build (whitespace change of one file under lib/Target/MSP430):
+make -j10: 19.8 sec
