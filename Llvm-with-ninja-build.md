@@ -32,6 +32,22 @@ ninja: 335 sec (2% slowdown) # by default, ninja is -j10 on 8-core machine
 Dirty build (whitespace change of one file under lib/Target/MSP430):
 make -j10: 19.8 sec
 ninja: 19.0 sec (4% speed up)
+```
 
 Most of the time, it spends on linking. Let's try it with Gold linker:
 
+```
+Clean build:
+make -j10: 310 sec
+ninja: 317 sec (2% slowdown)
+
+Dirty build
+make -j10: 7.1 sec
+ninja: 6.3 sec (11% speedup)
+
+Dirty build if there's a compile error:
+make -j10: 2.3 sec
+ninja: 1.5 sec (35% speedup)
+```
+
+Resume: Gold is definitely useful. ninja is faster on real-case scenarios (when you iterate) but it's not that important.
