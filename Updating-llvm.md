@@ -63,6 +63,7 @@ git merge master
 # Checkout and update Clang
 cd tools
 git clone git@github.com:developer/clang.git # Replace developer to your login
+cd clang
 git remote add upstream git@github.com:llvm-dcpu16/clang.git
 git checkout master
 git pull upstream master
