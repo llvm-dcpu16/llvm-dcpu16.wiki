@@ -51,3 +51,5 @@ ninja: 1.5 sec # 35% speedup
 ```
 
 Resume: Gold is definitely useful. ninja is faster on real-case scenarios (when you iterate) but it's not that important.
+
+Update (TODO: rewrite the text above): using ```cmake -G Ninja -DBUILD_SHARED_LIBS=true ..``` improves the time of dirty build to just 2.4 sec in Ninja case, which is really cool.
