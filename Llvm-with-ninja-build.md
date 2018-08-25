@@ -12,6 +12,8 @@ cmake -G Ninja ..
 
 # Build
 ninja 
+# Install 
+ninja install
 
 # Run LLVM tests
 ninja check
